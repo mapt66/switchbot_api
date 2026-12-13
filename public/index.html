@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meteorologia Casa e Terreno</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <div class="max-w-5xl mx-auto px-4 py-8">
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 border-b border-slate-800 pb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-white">Estação Casa e Terreno</h1>
+        <p id="ultima-atualizacao" class="text-sm text-slate-400 mt-1">A carregar dados...</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-900 p-1 rounded-lg border border-slate-800 flex text-sm">
+          <button id="btn-casa" onclick="mudarLocal('casa')" class="px-3 py-1.5 rounded-md bg-amber-500 text-slate-950 font-semibold">Casa</button>
+          <button id="btn-terreno" onclick="mudarLocal('terreno')" class="px-3 py-1.5 rounded-md text-slate-400">Terreno</button>
+        </div>
+        <button onclick="carregarDados()" class="bg-slate-800 hover:bg-slate-700 text-sm px-3.5 py-2 rounded-lg border border-slate-700">Atualizar</button>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs text-slate-400 uppercase">Temperatura</p>
+        <p id="temp-atual" class="text-3xl font-bold text-amber-400 mt-2">-- °C</p>
+        <p id="minmax-hoje" class="text-xs text-slate-400 mt-2">Mín: -- | Máx: --</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs text-slate-400 uppercase">Humidade</p>
+        <p id="hum-atual" class="text-3xl font-bold text-sky-400 mt-2">-- %</p>
+        <p id="orvalho-atual" class="text-xs text-slate-400 mt-2">Orvalho: -- °C</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs text-slate-400 uppercase">Risco Geada</p>
+        <p id="estado-geada" class="text-lg font-semibold text-emerald-400 mt-3">--</p>
+        <p class="text-xs text-slate-400 mt-2">Alerta: &le; 2.0 °C</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs text-slate-400 uppercase">Sensor</p>
+        <p id="bateria-atual" class="text-3xl font-bold text-emerald-400 mt-2">-- %</p>
+        <p id="total-registos" class="text-xs text-slate-400 mt-2">-- leituras</p>
+      </div>
+    </section>
+
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 mb-8">
+      <h2 class="text-base font-semibold text-white mb-4">Evolução (Últimas 24 horas)</h2>
+      <div class="h-72 w-full"><canvas id="graficoClima"></canvas></div>
+    </section>
+
+    <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden mb-8">
+      <div class="px-6 py-4 border-b border-slate-800">
+        <h2 class="text-base font-semibold text-white">Resumo dos Dias Recentes</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-950/50 text-slate-400 text-xs uppercase">
+            <tr>
+              <th class="px-6 py-3">Data</th>
+              <th class="px-6 py-3">Mínima</th>
+              <th class="px-6 py-3">Máxima</th>
+              <th class="px-6 py-3">Média</th>
+              <th class="px-6 py-3">Hum. Méd.</th>
+              <th class="px-6 py-3">Leituras</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-dias" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+      <h2 class="text-base font-semibold text-white mb-3">Importar CSV SwitchBot (Terreno)</h2>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input type="file" id="csv-file" accept=".csv" class="text-sm text-slate-300" />
+        <input type="password" id="api-key-input" placeholder="API_KEY" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white" />
+        <button onclick="enviarCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-4 py-2 rounded-lg">Importar</button>
+      </div>
+      <p id="csv-status" class="text-xs text-slate-400 mt-3"></p>
+    </section>
+  </div>
+  <script src="/public/app.js"></script>
+</body>
+</html>
