@@ -1,3 +1,16 @@
+const tw = document.createElement("script");
+tw.src = "https://" + "https://tailwindcss.com";
+document.head.appendChild(tw);
+
+const ch = document.createElement("script");
+ch.src = "https://" + "cdn.jsdelivr.net/npm/chart.js";
+ch.onload = () => {
+  carregarDados();
+  setInterval(carregarDados, 60000);
+};
+document.head.appendChild(ch);
+
+
 let localAtual = "casa";
 let chartInstance = null;
 
@@ -106,5 +119,4 @@ async function enviarCSV() {
   st.textContent = resp.ok ? `Importados: ${res.novos_registos_importados}` : `Erro: ${res.detail}`;
 }
 
-carregarDados();
-setInterval(carregarDados, 60000);
+
