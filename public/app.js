@@ -1,5 +1,5 @@
 const tw = document.createElement("script");
-tw.src = "https://" + "https://tailwindcss.com";
+tw.src = "https://" + "tailwindcss.com";
 document.head.appendChild(tw);
 
 const ch = document.createElement("script");
